@@ -21,6 +21,28 @@ Only the resting-state run (`run-01`) is used, and within it only the eyes-close
 | 1 | ≥ 20 (moderate to severe symptoms) | yes |
 | 2 | 13–19 (mild symptoms) | no |
 
+## The 13 EEG feature representations
+
+Each notebook computes one representation from 19 channels for every segment length. Pair-based features use 8 homologous pairs: Fp1–Fp2, F3–F4, F7–F8, T3–T4, C3–C4, T5–T6, P3–P4, O1–O2. Fourteen bands are used: delta 1–4, theta1 4–6, theta2 6–7.5, alpha1 7.5–9.5, alpha2 9.5–11, alpha3 11–13, beta1 13–20, beta2 20–35, gammaLOW 35–50 and gammaHIGH 50–100 Hz, plus the broad bands theta 4–7.5, alpha 7.5–13, beta 13–35 and gamma 35–100 Hz.
+
+| # | Representation | What it measures | Parameters | Features |
+|---|---|---|---|---|
+| 1 | **FAA** – frontal alpha asymmetry | ln P(right) − ln P(left) of alpha power | 3 frontal pairs × 4 alpha bands; Hann periodogram | 12 |
+| 2 | **AB/TB** – alpha/beta and theta/beta ratios | balance of slow and fast rhythms | 19 channels × 2 ratios; Hann periodogram | 38 |
+| 3 | **AA** – absolute interhemispheric asymmetry | \|ln P(right) − ln P(left)\| | 8 pairs × 14 bands; Welch PSD | 112 |
+| 4 | **RAI** – relative asymmetry index | (P(right) − P(left)) / (P(right) + P(left)), in [−1, 1] | 8 pairs × 4 alpha bands; Welch PSD | 32 |
+| 5 | **FAI** – frequency asymmetry index | difference of spectral peak frequencies, right − left | 8 pairs × 14 bands; Welch PSD, 0.25-Hz grid | 112 |
+| 6 | **Coh** – interhemispheric coherence | magnitude-squared coherence averaged over the band | 8 pairs × 14 bands; Welch, 1024-sample window | 112 |
+| 7 | **SampEn** – sample entropy | signal irregularity | m = 2, r = 0.2·SD | 19 |
+| 8 | **ApEn** – approximate entropy | signal regularity (self-matches included) | m = 2, r = 0.2·SD | 19 |
+| 9 | **MSE** – multiscale entropy | SampEn of the coarse-grained signal at 20 time scales | τ = 1…20, m = 2, r = 0.2 | 380 |
+| 10 | **HFD** – Higuchi fractal dimension | waveform complexity | k_max = 10; 1–40 Hz, z-scored | 19 |
+| 11 | **PFD** – Petrosian fractal dimension | fast binarised complexity estimate | sign changes of the first difference | 19 |
+| 12 | **DFA** – detrended fluctuation analysis | long-range temporal correlations (scaling exponent α) | windows from 4 samples to 0.1·N, step factor 1.2 | 19 |
+| 13 | **LLE** – largest Lyapunov exponent | divergence of nearby trajectories (Rosenstein method) | embedding m = 8, 20 steps, RANSAC fit | 19 |
+
+In total there are 912 features per participant for each segment length. SampEn, ApEn, MSE and LLE use k-d-tree neighbour search instead of full distance matrices. On single-piece segments they reproduce the reference libraries (entropy, EntropyHub, nolds) to within 10⁻¹² (relative difference).
+
 ## How to run
 
 1. Download ds003478 from OpenNeuro.
