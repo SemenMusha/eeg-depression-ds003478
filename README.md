@@ -4,7 +4,7 @@ EEG features and classification for depression (OpenNeuro ds003478)
 
 Code for the paper:
 
-> Mushta, S., & Popov, A. (2026). A Leakage-Free Machine Learning Pipeline for Resting-State EEG Classification: Comparison of Feature Representations and Graph Neural Networks on Depressive States Related to Emotional Burnout. *Electronics and Information Technologies*, 36.
+> Mushta, S., & Popov, A. (2026). Leakage-Free Machine Learning Pipeline for Resting-State Electroencephalography: Detecting Depressive States Related to Emotional Burnout. *Electronics and Information Technologies*, 36.
 
 ## Dataset
 
